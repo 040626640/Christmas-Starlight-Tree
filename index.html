@@ -120,9 +120,24 @@
   #vidbox, #vidcontrol { display: none !important; }
   #stage { max-width: 100vw; max-height: 100vh; }
   @media (max-width: 600px) {
-    #stage { width: 100vw; height: min(calc(100vw * 9 / 16), 100vh); }
+    #stage {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      aspect-ratio: auto;
+    }
     .vid-box, .vid-control { display: none; }
-    .page-title { font-size: 15px; line-height: 1.2; }
+    .page-title {
+      top: 3.5%;
+      left: 4%;
+      right: 4%;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .page-title span {
+      max-width: 100%;
+      white-space: normal;
+    }
   }
 </style>
 </head>
@@ -274,8 +289,8 @@ const MESSAGE = "";
 
 // ---------------- 全局参数（与原 tree.py 对齐） ----------------
 const IS_MOBILE = window.matchMedia("(max-width: 700px)").matches;
-const WIDTH  = IS_MOBILE ? 960 : 1600;
-const HEIGHT = IS_MOBILE ? 540 : 900;
+const WIDTH  = IS_MOBILE ? 540 : 1600;
+const HEIGHT = IS_MOBILE ? 900 : 900;
 
 // 粒子数量（原版数值较大，这里按浏览器性能略作下调；想更密可自行调大）
 const TREE_POINTS   = IS_MOBILE ? 6000 : 12000;
